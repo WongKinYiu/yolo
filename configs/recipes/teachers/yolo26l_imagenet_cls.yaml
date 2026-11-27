@@ -1,0 +1,2 @@
+# teacher (stage 1) for distillation; trained as yolo26l_imagenet_cls
+{_BASE_: ../../yolo26l_imagenet_cls.yaml, OUTPUT_DIR: runs/teachers/yolo26l_imagenet_cls}

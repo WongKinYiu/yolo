@@ -1,0 +1,8 @@
+# released yolo26s_coco_seg; first train configs/recipes/teachers/yolo26s_coco_seg.yaml
+_BASE_: ../yolo26s_coco_seg.yaml
+MODEL:
+  HEAD: {DENSE_KD: 2.0, DENSE_KD_BOX: 2.0, DENSE_KD_O2O: 0.0}
+  TEACHER: {NUM_CLASSES: 80, WEIGHT: runs/teachers/yolo26s_coco_seg/model_final.pth}
+SEED: 1
+SOLVER: {ADAM_LR_RATIO: 0.0952, OPTIMIZER: MuAdamW}
+OUTPUT_DIR: runs/recipes/yolo26s_coco_seg

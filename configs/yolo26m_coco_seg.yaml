@@ -1,0 +1,55 @@
+# YOLO26-M instance segmentation on COCO.
+# Hyper-parameters of the official yolo26m-seg.pt training recipe; initialized from weights/yolo26m-objv1-seg.pth.
+# Class rows of the init mapped 365 -> 80 by class name.
+MODEL:
+  META_ARCHITECTURE: "YOLO26"
+  TASK: "segment"
+  SCALE: "m"
+  WEIGHT: "weights/yolo26m-objv1-seg.pth"
+  HEAD:
+    BOX_LOSS_WEIGHT: 9.83241
+    CLS_LOSS_WEIGHT: 0.64896
+    L1_LOSS_WEIGHT: 0.95824
+SEGMENT:
+  NUM_MASKS: 32
+  MASK_RATIO: 1
+INPUT:
+  SIZE: 640
+  HSV_H: 0.01315
+  HSV_S: 0.35348
+  HSV_V: 0.19383
+  DEGREES: 0.00012
+  TRANSLATE: 0.27484
+  SCALE: 0.95
+  SHEAR: 0.00136
+  PERSPECTIVE: 0.00074
+  FLIPUD: 0.00653
+  FLIPLR: 0.30393
+  MOSAIC: 0.99182
+  MIXUP: 0.42713
+  CUTMIX: 0.00082
+  COPY_PASTE: 0.30413
+DATASETS:
+  ROOT: "../datasets/coco"
+  TRAIN: "train2017"
+  TEST: "val2017"
+SOLVER:
+  OPTIMIZER: "MuSGD"
+  MUON_WEIGHT: 0.4355
+  SGD_WEIGHT: 0.47908
+  HEAD_LR_FACTOR: 3.48357
+  MAX_EPOCHS: 80
+  IMS_PER_BATCH: 128  # global batch; needs multi-GPU training (e.g. 4 GPUs x 32 images)
+  NOMINAL_BATCH_SIZE: 64
+  BASE_LR: 0.00038
+  FINAL_LR_FACTOR: 0.88219
+  MOMENTUM: 0.94751
+  WEIGHT_DECAY: 0.00027
+  WARMUP_EPOCHS: 0.98745
+  WARMUP_MOMENTUM: 0.54064
+  WARMUP_BIAS_LR: 0.05684
+  CLOSE_MOSAIC_EPOCHS: 10
+TEST:
+  IMS_PER_BATCH: 32
+OUTPUT_DIR: "runs/yolo26m_coco_seg"
+SEED: 0

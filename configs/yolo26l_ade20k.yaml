@@ -1,0 +1,51 @@
+# YOLO26-L semantic segmentation on ADE20K (150 classes).
+# Hyper-parameters of the official yolo26l-sem-ade20k.pt training recipe; initialized from weights/yolo26l_v2.pth.
+# The init provides the backbone and the top-down neck.
+MODEL:
+  META_ARCHITECTURE: "YOLO26-SEM"
+  TASK: "semantic"
+  SCALE: "l"
+  WEIGHT: "weights/yolo26l_v2.pth"
+  NUM_CLASSES: 150
+INPUT:
+  SIZE: 640
+  HSV_H: 0.015
+  HSV_S: 0.7
+  HSV_V: 0.4
+  DEGREES: 0.0
+  TRANSLATE: 0.1
+  SCALE: 0.9
+  SHEAR: 0.0
+  PERSPECTIVE: 0.0
+  FLIPUD: 0.0
+  FLIPLR: 0.5
+  MOSAIC: 1.0
+  MIXUP: 0.0
+  CUTMIX: 0.0
+  COPY_PASTE: 0.0
+DATASETS:
+  TYPE: "ade20k"
+  ROOT: "../datasets/ADEChallengeData2016"
+  TRAIN: "training"
+  TEST: "validation"
+SOLVER:
+  OPTIMIZER: "MuSGD"
+  MUON_WEIGHT: 0.2
+  SGD_WEIGHT: 1.0
+  HEAD_LR_FACTOR: 1.0
+  MAX_EPOCHS: 120
+  IMS_PER_BATCH: 32
+  NOMINAL_BATCH_SIZE: 32
+  BASE_LR: 0.0015
+  FINAL_LR_FACTOR: 0.8
+  MOMENTUM: 0.9
+  WEIGHT_DECAY: 0.0005
+  WARMUP_EPOCHS: 2.0
+  WARMUP_MOMENTUM: 0.8
+  WARMUP_BIAS_LR: 0.1
+  CLOSE_MOSAIC_EPOCHS: 10
+TEST:
+  IMS_PER_BATCH: 16
+  COCO_EVAL: False
+OUTPUT_DIR: "runs/yolo26l_ade20k"
+SEED: 0

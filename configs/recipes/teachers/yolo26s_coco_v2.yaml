@@ -1,0 +1,5 @@
+# teacher (stage 1) for distillation; trained as yolo26s_coco_v2
+_BASE_: ../../yolo26s_coco.yaml
+MODEL: {WEIGHT: weights/yolo26s_v2.pth}
+SOLVER: {HEAD_LR_FACTOR: 3.48357, MUON_WEIGHT: 0.4355, SGD_WEIGHT: 0.47908}
+OUTPUT_DIR: runs/teachers/yolo26s_coco_v2

@@ -1,0 +1,6 @@
+# released yolo26l_imagenet_cls; first train configs/recipes/teachers/yolo26l_imagenet_cls.yaml
+_BASE_: ../yolo26l_imagenet_cls.yaml
+CLASSIFY: {KD_WEIGHT: 1.0}
+MODEL:
+  TEACHER: {NUM_CLASSES: 1000, WEIGHT: runs/teachers/yolo26l_imagenet_cls/model_final.pth}
+OUTPUT_DIR: runs/recipes/yolo26l_imagenet_cls

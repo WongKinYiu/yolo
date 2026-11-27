@@ -1,0 +1,2 @@
+# released yolo26s_coco_pose; no teacher
+{_BASE_: ../yolo26s_coco_pose.yaml, SEED: 1, OUTPUT_DIR: runs/recipes/yolo26s_coco_pose}

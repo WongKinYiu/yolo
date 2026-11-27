@@ -1,0 +1,2 @@
+# teacher (stage 1) for distillation; trained as yolo26s_dota_obb
+{_BASE_: ../../yolo26s_dota_obb.yaml, SEED: 2, OUTPUT_DIR: runs/teachers/yolo26s_dota_obb}

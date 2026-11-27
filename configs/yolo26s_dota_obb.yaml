@@ -1,0 +1,58 @@
+# YOLO26-S oriented boxes on DOTA-v1.0 (1024 x 1024 tiles, 200 px overlap).
+# Hyper-parameters of the official yolo26s-obb.pt training recipe; initialized from weights/yolo26s-objv1-150.pth.
+# Class rows of the init mapped 365 -> 15 by class name; angle towers start from scratch. Validation: AP with ProbIoU matching on the val tiles.
+MODEL:
+  META_ARCHITECTURE: "YOLO26"
+  TASK: "obb"
+  SCALE: "s"
+  NUM_CLASSES: 15
+  WEIGHT: "weights/yolo26s-objv1-150.pth"
+  HEAD:
+    BOX_LOSS_WEIGHT: 7.5
+    CLS_LOSS_WEIGHT: 0.5
+    L1_LOSS_WEIGHT: 6.0
+OBB:
+  ANGLE_LOSS_WEIGHT: 1.0
+INPUT:
+  SIZE: 1024
+  HSV_H: 0.015
+  HSV_S: 0.7
+  HSV_V: 0.4
+  DEGREES: 180.0
+  TRANSLATE: 0.1
+  SCALE: 0.9
+  SHEAR: 0.0
+  PERSPECTIVE: 0.0
+  FLIPUD: 0.5
+  FLIPLR: 0.5
+  MOSAIC: 1.0
+  MIXUP: 0.1
+  CUTMIX: 0.0
+  COPY_PASTE: 0.0
+DATASETS:
+  ROOT: "../datasets/DOTAv1-split"
+  TRAIN: "train"
+  TEST: "val"
+SOLVER:
+  OPTIMIZER: "MuSGD"
+  MUON_WEIGHT: 0.5
+  SGD_WEIGHT: 0.5
+  HEAD_LR_FACTOR: 1.0
+  MAX_EPOCHS: 50
+  IMS_PER_BATCH: 32
+  NOMINAL_BATCH_SIZE: 64
+  BASE_LR: 0.00125
+  FINAL_LR_FACTOR: 0.5
+  MOMENTUM: 0.937
+  WEIGHT_DECAY: 0.0005
+  WARMUP_EPOCHS: 1.0
+  WARMUP_MOMENTUM: 0.8
+  WARMUP_BIAS_LR: 0.1
+  CLOSE_MOSAIC_EPOCHS: 5
+TEST:
+  IMS_PER_BATCH: 32
+  SCORE_THRESH: 0.01
+  DETECTIONS_PER_IMG: 616  # the largest object count of an image in the val set
+  COCO_EVAL: False
+OUTPUT_DIR: "runs/yolo26s_dota_obb"
+SEED: 0

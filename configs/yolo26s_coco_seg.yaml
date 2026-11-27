@@ -1,0 +1,55 @@
+# YOLO26-S instance segmentation on COCO.
+# Hyper-parameters of the official yolo26s-seg.pt training recipe; initialized from weights/yolo26s-objv1-seg.pth.
+# Class rows of the init mapped 365 -> 80 by class name.
+MODEL:
+  META_ARCHITECTURE: "YOLO26"
+  TASK: "segment"
+  SCALE: "s"
+  WEIGHT: "weights/yolo26s-objv1-seg.pth"
+  HEAD:
+    BOX_LOSS_WEIGHT: 7.5
+    CLS_LOSS_WEIGHT: 0.5
+    L1_LOSS_WEIGHT: 6.0
+SEGMENT:
+  NUM_MASKS: 32
+  MASK_RATIO: 1
+INPUT:
+  SIZE: 640
+  HSV_H: 0.015
+  HSV_S: 0.7
+  HSV_V: 0.4
+  DEGREES: 0.0
+  TRANSLATE: 0.1
+  SCALE: 0.9
+  SHEAR: 0.0
+  PERSPECTIVE: 0.0
+  FLIPUD: 0.0
+  FLIPLR: 0.5
+  MOSAIC: 1.0
+  MIXUP: 0.05
+  CUTMIX: 0.0
+  COPY_PASTE: 0.15
+DATASETS:
+  ROOT: "../datasets/coco"
+  TRAIN: "train2017"
+  TEST: "val2017"
+SOLVER:
+  OPTIMIZER: "MuSGD"
+  MUON_WEIGHT: 0.5
+  SGD_WEIGHT: 0.5
+  HEAD_LR_FACTOR: 2.0
+  MAX_EPOCHS: 50
+  IMS_PER_BATCH: 128  # global batch; needs multi-GPU training (e.g. 4 GPUs x 32 images)
+  NOMINAL_BATCH_SIZE: 64
+  BASE_LR: 0.00125
+  FINAL_LR_FACTOR: 0.5
+  MOMENTUM: 0.937
+  WEIGHT_DECAY: 0.0007
+  WARMUP_EPOCHS: 1.0
+  WARMUP_MOMENTUM: 0.8
+  WARMUP_BIAS_LR: 0.1
+  CLOSE_MOSAIC_EPOCHS: 5
+TEST:
+  IMS_PER_BATCH: 32
+OUTPUT_DIR: "runs/yolo26s_coco_seg"
+SEED: 0

@@ -1,0 +1,5 @@
+# teacher (stage 1) for distillation; trained as yolo26m_coco
+_BASE_: ../../yolo26m_coco.yaml
+SEED: 1
+SOLVER: {HEAD_LR_FACTOR: 3.48357, MUON_WEIGHT: 0.4355, SGD_WEIGHT: 0.47908}
+OUTPUT_DIR: runs/teachers/yolo26m_coco

@@ -1,0 +1,5 @@
+# teacher (stage 1) for distillation; trained as yolo26s_imagenet_cls
+_BASE_: ../../yolo26s_imagenet_cls.yaml
+MODEL: {WEIGHT: weights/yolo26s-objv1-150.pth}
+SEED: 1
+OUTPUT_DIR: runs/teachers/yolo26s_imagenet_cls

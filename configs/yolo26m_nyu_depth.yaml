@@ -1,0 +1,52 @@
+# YOLO26-M monocular depth on NYU Depth v2 (795 train / 654 test images).
+# Hyper-parameters of the official yolo26m-depth.pt training recipe; initialized from weights/yolo26m_v2.pth.
+# The init provides the backbone and the neck; the depth head starts from scratch.
+# Validation images are stretched to INPUT.SIZE x INPUT.SIZE.
+MODEL:
+  META_ARCHITECTURE: "YOLO26-DEPTH"
+  TASK: "depth"
+  SCALE: "m"
+  WEIGHT: "weights/yolo26m_v2.pth"
+  NUM_CLASSES: 1
+INPUT:
+  SIZE: 640
+  HSV_H: 0.015
+  HSV_S: 0.7
+  HSV_V: 0.4
+  DEGREES: 0.0
+  TRANSLATE: 0.1
+  SCALE: 0.5
+  SHEAR: 0.0
+  PERSPECTIVE: 0.0
+  FLIPUD: 0.0
+  FLIPLR: 0.5
+  MOSAIC: 0.0
+  MIXUP: 0.0
+  CUTMIX: 0.0
+  COPY_PASTE: 0.0
+DATASETS:
+  TYPE: "nyu_depth"
+  ROOT: "../datasets/nyu-depth-png"
+  TRAIN: "train"
+  TEST: "val"
+SOLVER:
+  OPTIMIZER: "MuSGD"
+  MUON_WEIGHT: 0.0
+  SGD_WEIGHT: 1.0
+  HEAD_LR_FACTOR: 1.0
+  MAX_EPOCHS: 100
+  IMS_PER_BATCH: 16
+  NOMINAL_BATCH_SIZE: 64
+  BASE_LR: 0.001
+  FINAL_LR_FACTOR: 0.01
+  MOMENTUM: 0.937
+  WEIGHT_DECAY: 0.0005
+  WARMUP_EPOCHS: 2.0
+  WARMUP_MOMENTUM: 0.8
+  WARMUP_BIAS_LR: 0.1
+  CLOSE_MOSAIC_EPOCHS: 0
+TEST:
+  IMS_PER_BATCH: 16
+  COCO_EVAL: False
+OUTPUT_DIR: "runs/yolo26m_nyu_depth"
+SEED: 0

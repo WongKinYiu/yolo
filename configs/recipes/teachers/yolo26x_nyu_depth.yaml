@@ -1,0 +1,2 @@
+# teacher (stage 1) for distillation; trained as yolo26x_nyu_depth
+{_BASE_: ../../yolo26x_nyu_depth.yaml, OUTPUT_DIR: runs/teachers/yolo26x_nyu_depth}

@@ -1,0 +1,59 @@
+# YOLO26-X pose on COCO-pose (17 keypoints).
+# Hyper-parameters of the official yolo26x-pose.pt training recipe; initialized from weights/yolo26x-objv1-150.pth.
+# Class rows of the init mapped 365 -> 1 ("person"); keypoint towers and the RealNVP flow start from scratch.
+MODEL:
+  META_ARCHITECTURE: "YOLO26"
+  TASK: "pose"
+  SCALE: "x"
+  NUM_CLASSES: 1
+  WEIGHT: "weights/yolo26x-objv1-150.pth"
+  HEAD:
+    BOX_LOSS_WEIGHT: 7.5
+    CLS_LOSS_WEIGHT: 0.5
+    L1_LOSS_WEIGHT: 1.5
+POSE:
+  NUM_KEYPOINTS: 17
+  LOSS_WEIGHT: 24.0
+  KOBJ_WEIGHT: 4.0
+  RLE_WEIGHT: 1.0
+INPUT:
+  SIZE: 640
+  HSV_H: 0.015
+  HSV_S: 0.7
+  HSV_V: 0.4
+  DEGREES: 0.0
+  TRANSLATE: 0.1
+  SCALE: 0.9
+  SHEAR: 0.0
+  PERSPECTIVE: 0.0
+  FLIPUD: 0.0
+  FLIPLR: 0.5
+  MOSAIC: 1.0
+  MIXUP: 0.2
+  CUTMIX: 0.0
+  COPY_PASTE: 0.0
+DATASETS:
+  ROOT: "../datasets/coco-pose"
+  TRAIN: "train2017"
+  TEST: "val2017"
+  TEST_JSON: "annotations/person_keypoints_val2017.json"
+SOLVER:
+  OPTIMIZER: "MuSGD"
+  MUON_WEIGHT: 0.5
+  SGD_WEIGHT: 0.5
+  HEAD_LR_FACTOR: 2.0
+  MAX_EPOCHS: 150
+  IMS_PER_BATCH: 128
+  NOMINAL_BATCH_SIZE: 64
+  BASE_LR: 0.00125
+  FINAL_LR_FACTOR: 0.5
+  MOMENTUM: 0.937
+  WEIGHT_DECAY: 0.0007
+  WARMUP_EPOCHS: 1.0
+  WARMUP_MOMENTUM: 0.8
+  WARMUP_BIAS_LR: 0.1
+  CLOSE_MOSAIC_EPOCHS: 5
+TEST:
+  IMS_PER_BATCH: 32
+OUTPUT_DIR: "runs/yolo26x_coco_pose"
+SEED: 0

@@ -1,0 +1,46 @@
+# YOLO26-N classification on ImageNet-1k.
+# Hyper-parameters of the official yolo26n-cls.pt training recipe; initialized from weights/yolo26n-objv1-150.pth.
+# Inputs are RGB / 255 (no mean / std normalization).
+MODEL:
+  META_ARCHITECTURE: "YOLO26-CLS"
+  TASK: "classify"
+  SCALE: "n"
+  NUM_CLASSES: 1000
+  WEIGHT: "weights/yolo26n-objv1-150.pth"
+CLASSIFY:
+  DROPOUT: 0.0
+  CROP_SCALE: (0.5, 1.0)
+  AUTO_AUGMENT: "randaugment"
+  ERASING: 0.4
+INPUT:
+  SIZE: 224
+  FLIPLR: 0.5
+  FLIPUD: 0.0
+DATASETS:
+  TYPE: "imagenet"
+  ROOT: "../datasets/imagenet"
+  TRAIN: "train"
+  TEST: "val"
+DATALOADER:
+  NUM_WORKERS: 16
+SOLVER:
+  OPTIMIZER: "MuSGD"
+  MUON_WEIGHT: 0.1
+  SGD_WEIGHT: 1.0
+  HEAD_LR_FACTOR: 1.0
+  MAX_EPOCHS: 200
+  IMS_PER_BATCH: 256
+  NOMINAL_BATCH_SIZE: 256
+  BASE_LR: 0.1
+  LR_SCHEDULER: "flatcosine"
+  FLAT_EPOCHS: 0
+  FINAL_LR_FACTOR: 0.01
+  MOMENTUM: 0.9
+  WEIGHT_DECAY: 0.0001
+  WARMUP_EPOCHS: 0.0
+  WARMUP_BIAS_LR: 0.0
+  CLOSE_MOSAIC_EPOCHS: 0
+TEST:
+  IMS_PER_BATCH: 512
+OUTPUT_DIR: "runs/yolo26n_imagenet_cls"
+SEED: 0

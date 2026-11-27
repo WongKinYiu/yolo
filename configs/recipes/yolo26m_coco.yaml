@@ -1,0 +1,15 @@
+# released yolo26m_coco; first train configs/recipes/teachers/yolo26m_coco.yaml
+_BASE_: ../yolo26m_coco.yaml
+MODEL:
+  HEAD: {DENSE_KD: 2.0, DENSE_KD_BOX: 2.0, DENSE_KD_O2O: 0.0}
+  TEACHER: {FLIP_TTA: true, NUM_CLASSES: 80, WEIGHT: runs/teachers/yolo26m_coco/model_final.pth}
+SOLVER:
+  CLOSE_MOSAIC_EPOCHS: 20
+  HEAD_LR_FACTOR: 3.48357
+  MUON_WEIGHT: 0.4355
+  OPTIMIZER: MuAdamW
+  SAM_GEOMETRY: optimizer
+  SAM_PREFIXES: [backbone., neck.]
+  SAM_START_EPOCH: 70
+  SGD_WEIGHT: 0.47908
+OUTPUT_DIR: runs/recipes/yolo26m_coco

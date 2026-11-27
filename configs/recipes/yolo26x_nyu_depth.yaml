@@ -1,0 +1,7 @@
+# released yolo26x_nyu_depth; first train configs/recipes/teachers/yolo26x_nyu_depth.yaml
+_BASE_: ../yolo26x_nyu_depth.yaml
+DEPTH: {KD_WEIGHT: 0.5}
+SOLVER: {ADAM_LR_RATIO: 0.119, OPTIMIZER: MuAdamW}
+MODEL:
+  TEACHER: {WEIGHT: runs/teachers/yolo26x_nyu_depth/model_final.pth}
+OUTPUT_DIR: runs/recipes/yolo26x_nyu_depth

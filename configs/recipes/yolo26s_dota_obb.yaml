@@ -1,0 +1,8 @@
+# released yolo26s_dota_obb; first train configs/recipes/teachers/yolo26s_dota_obb.yaml
+_BASE_: ../yolo26s_dota_obb.yaml
+MODEL:
+  HEAD: {DENSE_KD: 2.0, DENSE_KD_BOX: 2.0, DENSE_KD_O2O: 0.0}
+  TEACHER: {NUM_CLASSES: 15, WEIGHT: runs/teachers/yolo26s_dota_obb/model_final.pth}
+SEED: 1
+SOLVER: {OPTIMIZER: MuAdamW}
+OUTPUT_DIR: runs/recipes/yolo26s_dota_obb
