@@ -1,0 +1,9 @@
+torch>=2.4
+torchvision>=0.19
+numpy
+opencv-python
+pillow
+pyyaml
+pycocotools
+# optional
+# onnx onnxruntime        tools/export.py (ONNX export and check)
